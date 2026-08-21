@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — JOWAN GROUP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="mark">JOWAN</span> GROUP<span class="sub">Truck &amp; Fleet</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="parts.html">Spare Parts</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Get In Touch</p>
+    <h1>Book a bay or ask a question</h1>
+    <p>Tell us about the truck and the fault — we'll confirm a bay slot and give you a rough turnaround time.</p>
+  </div>
+</section>
+
+<section id="book">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <div class="contact-block">
+        <p class="eyebrow">Workshop</p>
+        <h3>Visit Us</h3>
+        <p>Enterprise Road, Industrial Area<br>Nairobi, Kenya</p>
+      </div>
+      <div class="contact-block">
+        <p class="eyebrow">Call / WhatsApp</p>
+        <h3>+254 7XX XXX XXX</h3>
+        <p>Mon – Sat, 7:00 – 18:00. Emergency callout available after hours.</p>
+      </div>
+      <div class="contact-block">
+        <p class="eyebrow">Email</p>
+        <h3>info@jowangroup.co.ke</h3>
+        <p>For fleet maintenance contracts and bulk parts orders.</p>
+      </div>
+    </div>
+
+    <form class="contact-form" id="bookingForm">
+      <div>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div>
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" required>
+      </div>
+      <div>
+        <label for="truck">Truck Make &amp; Model</label>
+        <input type="text" id="truck" name="truck" placeholder="e.g. Isuzu FRR">
+      </div>
+      <div>
+        <label for="fault">Describe the Issue</label>
+        <textarea id="fault" name="fault" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Request a Bay Slot</button>
+      <p class="modal-status" id="formStatus" style="font-family:var(--font-mono); font-size:0.82rem;"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>JOWAN GROUP</h4>
+        <p>Heavy truck repair and spare parts, built for fleets that can't afford downtime.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="parts.html">Spare Parts</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Workshop</h4>
+        <ul>
+          <li>Mon – Sat, 7:00 – 18:00</li>
+          <li>Emergency callout available</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 JOWAN GROUP. All rights reserved.</span>
+      <span>Nairobi, Kenya</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

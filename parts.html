@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spare Parts — JOWAN GROUP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="mark">JOWAN</span> GROUP<span class="sub">Truck &amp; Fleet</span></a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="parts.html" class="active">Spare Parts</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">In Stock Now</p>
+    <h1>Spare parts catalog</h1>
+    <p>Pay by M-Pesa and collect at the counter, or add a note asking us to fit it in-bay.</p>
+  </div>
+</section>
+
+<section style="padding-top:44px;">
+  <div class="container">
+    <div class="filter-row" role="group" aria-label="Filter parts by category">
+      <button class="filter-chip active" data-filter="all">All Parts</button>
+      <button class="filter-chip" data-filter="brakes">Brakes</button>
+      <button class="filter-chip" data-filter="engine">Engine</button>
+      <button class="filter-chip" data-filter="suspension">Suspension</button>
+      <button class="filter-chip" data-filter="electrical">Electrical</button>
+    </div>
+
+    <div class="parts-grid" id="partsGrid">
+
+      <div class="part-card" data-category="brakes">
+        <div class="part-tag"><span>Brakes</span><span class="sku">SKU JG-BR-118</span></div>
+        <div class="part-body">
+          <h3>Air Brake Chamber — Type 24</h3>
+          <p>OEM-equivalent, fits most Isuzu &amp; Fuso axle configurations.</p>
+          <div class="part-footer">
+            <span class="part-price">KSh 4,500 <small>/unit</small></span>
+            <button class="pay-btn" data-part="Air Brake Chamber — Type 24" data-price="4500">Pay via M-Pesa</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-card" data-category="engine">
+        <div class="part-tag"><span>Engine</span><span class="sku">SKU JG-EN-402</span></div>
+        <div class="part-body">
+          <h3>Fuel Injector — Common Rail</h3>
+          <p>Reconditioned and tested. Fits MAN TGS and Scania R-series.</p>
+          <div class="part-footer">
+            <span class="part-price">KSh 12,800 <small>/unit</small></span>
+            <button class="pay-btn" data-part="Fuel Injector — Common Rail" data-price="12800">Pay via M-Pesa</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-card" data-category="suspension">
+        <div class="part-tag"><span>Suspension</span><span class="sku">SKU JG-SU-076</span></div>
+        <div class="part-body">
+          <h3>Leaf Spring Set (Rear)</h3>
+          <p>Heavy-duty multi-leaf set, pre-cambered for loaded axles.</p>
+          <div class="part-footer">
+            <span class="part-price">KSh 18,200 <small>/set</small></span>
+            <button class="pay-btn" data-part="Leaf Spring Set (Rear)" data-price="18200">Pay via M-Pesa</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-card" data-category="electrical">
+        <div class="part-tag"><span>Electrical</span><span class="sku">SKU JG-EL-033</span></div>
+        <div class="part-body">
+          <h3>Alternator — 24V 90A</h3>
+          <p>Heavy truck spec alternator, direct-fit for Isuzu FRR/FVR range.</p>
+          <div class="part-footer">
+            <span class="part-price">KSh 9,600 <small>/unit</small></span>
+            <button class="pay-btn" data-part="Alternator — 24V 90A" data-price="9600">Pay via M-Pesa</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-card" data-category="brakes">
+        <div class="part-tag"><span>Brakes</span><span class="sku">SKU JG-BR-204</span></div>
+        <div class="part-body">
+          <h3>Brake Pad Set — Heavy Duty</h3>
+          <p>High-temperature compound, suited for loaded long-haul routes.</p>
+          <div class="part-footer">
+            <span class="part-price">KSh 6,300 <small>/set</small></span>
+            <button class="pay-btn" data-part="Brake Pad Set — Heavy Duty" data-price="6300">Pay via M-Pesa</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-card" data-category="engine">
+        <div class="part-tag"><span>Engine</span><span class="sku">SKU JG-EN-511</span></div>
+        <div class="part-body">
+          <h3>Turbocharger — Reconditioned</h3>
+          <p>Balanced and pressure-tested. Fits 6-cylinder diesel engines.</p>
+          <div class="part-footer">
+            <span class="part-price">KSh 34,000 <small>/unit</small></span>
+            <button class="pay-btn" data-part="Turbocharger — Reconditioned" data-price="34000">Pay via M-Pesa</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-card" data-category="suspension">
+        <div class="part-tag"><span>Suspension</span><span class="sku">SKU JG-SU-119</span></div>
+        <div class="part-body">
+          <h3>Shock Absorber — Front</h3>
+          <p>Gas-charged, direct OEM replacement for most 4x2 rigid trucks.</p>
+          <div class="part-footer">
+            <span class="part-price">KSh 5,100 <small>/unit</small></span>
+            <button class="pay-btn" data-part="Shock Absorber — Front" data-price="5100">Pay via M-Pesa</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="part-card" data-category="electrical">
+        <div class="part-tag"><span>Electrical</span><span class="sku">SKU JG-EL-088</span></div>
+        <div class="part-body">
+          <h3>Starter Motor — 24V</h3>
+          <p>Reconditioned starter motor, tested under load before dispatch.</p>
+          <div class="part-footer">
+            <span class="part-price">KSh 11,000 <small>/unit</small></span>
+            <button class="pay-btn" data-part="Starter Motor — 24V" data-price="11000">Pay via M-Pesa</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Payment Modal -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalPartName">Pay for Part</h3>
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-family:var(--font-mono); font-size:0.85rem; color:var(--steel);">Amount: <strong id="modalPrice" style="color:var(--asphalt);"></strong></p>
+
+      <label for="mpesaPhone">M-Pesa Phone Number</label>
+      <input type="tel" id="mpesaPhone" placeholder="07XX XXX XXX" inputmode="numeric">
+
+      <button class="btn btn-primary btn-block" id="mpesaPayBtn" style="margin-top:22px;">Send STK Push</button>
+
+      <div class="modal-status" id="modalStatus"></div>
+
+      <p class="modal-note">You'll get a prompt on your phone to enter your M-Pesa PIN. This demo form calls your backend's <code>/api/stkpush</code> endpoint — wire it up with your Daraja credentials to go live.</p>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>JOWAN GROUP</h4>
+        <p>Heavy truck repair and spare parts, built for fleets that can't afford downtime.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="parts.html">Spare Parts</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Workshop</h4>
+        <ul>
+          <li>Mon – Sat, 7:00 – 18:00</li>
+          <li>Emergency callout available</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 JOWAN GROUP. All rights reserved.</span>
+      <span>Nairobi, Kenya</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

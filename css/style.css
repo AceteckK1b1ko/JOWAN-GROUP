@@ -1,0 +1,555 @@
+/* ============================================
+   JOWAN GROUP — Truck Repair & Spare Parts
+   Design tokens: asphalt / steel / safety amber / hazard rust
+   ============================================ */
+
+:root {
+  --asphalt: #15171B;
+  --asphalt-2: #1D2025;
+  --steel: #3C4149;
+  --steel-light: #5A616B;
+  --concrete: #EDEAE3;
+  --concrete-dim: #C9C5BB;
+  --amber: #F0A500;
+  --amber-dim: #B87E00;
+  --rust: #C1440E;
+  --rust-dim: #8F3209;
+  --ok-green: #3E7B3E;
+
+  --font-display: 'Oswald', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius: 2px;
+  --container: 1180px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--concrete);
+  color: var(--asphalt);
+  line-height: 1.55;
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+a { color: inherit; text-decoration: none; }
+
+img { max-width: 100%; display: block; }
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rust);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 22px;
+  height: 2px;
+  background: var(--rust);
+  display: inline-block;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 14px 26px;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background: var(--amber);
+  color: var(--asphalt);
+  border-color: var(--amber);
+}
+.btn-primary:hover { background: var(--amber-dim); border-color: var(--amber-dim); transform: translateY(-1px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--concrete);
+  border-color: var(--steel-light);
+}
+.btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+
+.btn-dark {
+  background: var(--asphalt);
+  color: var(--concrete);
+  border-color: var(--asphalt);
+}
+.btn-dark:hover { background: var(--rust); border-color: var(--rust); }
+
+.btn-block { width: 100%; justify-content: center; }
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--asphalt);
+  color: var(--concrete);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--amber);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.logo .mark {
+  color: var(--amber);
+}
+.logo .sub {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--steel-light);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  align-self: center;
+}
+
+.nav {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.nav a {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--concrete-dim);
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.nav a:hover, .nav a.active { color: var(--amber); border-color: var(--amber); }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--concrete);
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .nav { position: absolute; top: 76px; left: 0; right: 0; background: var(--asphalt);
+    flex-direction: column; align-items: flex-start; padding: 20px 24px 28px; gap: 18px;
+    border-bottom: 3px solid var(--amber); display: none; }
+  .nav.open { display: flex; }
+  .nav-toggle { display: block; }
+}
+
+/* ---------- Hero (job card motif) ---------- */
+.hero {
+  background: var(--asphalt);
+  color: var(--concrete);
+  position: relative;
+  overflow: hidden;
+  padding: 64px 0 0;
+  background-image:
+    repeating-linear-gradient(135deg, rgba(240,165,0,0.035) 0 2px, transparent 2px 22px);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+  padding-bottom: 56px;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  margin-bottom: 20px;
+}
+.hero h1 .hl { color: var(--amber); }
+
+.hero p.lead {
+  font-size: 1.1rem;
+  color: var(--concrete-dim);
+  max-width: 46ch;
+  margin-bottom: 32px;
+}
+
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+
+.hero-stats {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid var(--steel);
+  padding-top: 22px;
+}
+.hero-stats div { padding-right: 32px; margin-right: 32px; border-right: 1px solid var(--steel); }
+.hero-stats div:last-child { border-right: none; }
+.hero-stats strong {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  display: block;
+  color: var(--amber);
+}
+.hero-stats span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--concrete-dim);
+  letter-spacing: 0.05em;
+}
+
+/* Job Card — signature visual in hero */
+.job-card {
+  background: var(--concrete);
+  color: var(--asphalt);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  transform: rotate(1.2deg);
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+.job-card-strip {
+  background: var(--rust);
+  color: var(--concrete);
+  padding: 10px 18px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.job-card-body { padding: 22px 22px 8px; }
+.job-card-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--steel-light);
+  font-size: 0.86rem;
+}
+.job-card-row span:first-child { color: var(--steel); }
+.job-card-row span:last-child { font-weight: 600; }
+.job-card-status {
+  margin: 16px 22px 22px;
+  background: var(--ok-green);
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+  border-radius: var(--radius);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .job-card { transform: none; max-width: 420px; }
+  .hero-stats { flex-wrap: wrap; row-gap: 16px; }
+}
+
+/* ---------- Bay Board (signature section) ---------- */
+.bay-board-section {
+  background: var(--steel);
+  padding: 60px 0;
+  color: var(--concrete);
+}
+.bay-board-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.bay-board-head h2 { font-size: 1.9rem; color: var(--concrete); }
+.bay-board-head p { font-family: var(--font-mono); font-size: 0.8rem; color: var(--concrete-dim); }
+
+.bay-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  background: var(--asphalt);
+  border: 2px solid var(--asphalt);
+}
+.bay {
+  background: var(--asphalt-2);
+  padding: 20px 18px;
+  min-height: 168px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.bay-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--steel-light);
+  letter-spacing: 0.1em;
+}
+.bay-truck { font-family: var(--font-display); font-size: 1.1rem; margin: 10px 0 4px; }
+.bay-job { font-family: var(--font-mono); font-size: 0.78rem; color: var(--concrete-dim); }
+.bay-status {
+  align-self: flex-start;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+.status-inbay { background: rgba(240,165,0,0.15); color: var(--amber); border: 1px solid var(--amber); }
+.status-ready { background: rgba(62,123,62,0.2); color: #7FC97F; border: 1px solid #7FC97F; }
+.status-wait { background: rgba(201,197,187,0.1); color: var(--concrete-dim); border: 1px solid var(--steel-light); }
+.status-diag { background: rgba(193,68,14,0.18); color: #E77850; border: 1px solid var(--rust); }
+
+@media (max-width: 860px) {
+  .bay-board { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Sections generic ---------- */
+section { padding: 76px 0; }
+.section-head { max-width: 640px; margin-bottom: 44px; }
+.section-head h2 { font-size: 2.1rem; margin-bottom: 12px; }
+.section-head p { color: var(--steel); }
+
+/* ---------- Services grid ---------- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--steel-light);
+}
+.service-card {
+  background: var(--concrete);
+  padding: 32px 26px;
+  transition: background 0.15s ease;
+}
+.service-card:hover { background: #fff; }
+.service-card .num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--rust);
+  letter-spacing: 0.1em;
+}
+.service-card h3 { font-size: 1.25rem; margin: 12px 0 10px; }
+.service-card p { color: var(--steel); font-size: 0.94rem; }
+
+@media (max-width: 860px) { .services-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Parts catalog ---------- */
+.filter-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.filter-chip {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 8px 16px;
+  border: 1.5px solid var(--steel-light);
+  border-radius: 20px;
+  background: transparent;
+  cursor: pointer;
+  color: var(--asphalt);
+}
+.filter-chip.active, .filter-chip:hover { background: var(--asphalt); color: var(--concrete); border-color: var(--asphalt); }
+
+.parts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.part-card {
+  background: #fff;
+  border: 1px solid #DBD7CC;
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.part-tag {
+  background: var(--asphalt);
+  color: var(--concrete);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  padding: 8px 14px;
+  display: flex;
+  justify-content: space-between;
+}
+.part-tag .sku { color: var(--amber); }
+.part-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+.part-body h3 { font-size: 1.05rem; margin-bottom: 6px; text-transform: none; }
+.part-body p { font-size: 0.88rem; color: var(--steel); margin-bottom: 14px; flex: 1; }
+.part-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+.part-price { font-family: var(--font-mono); font-weight: 700; font-size: 1.05rem; }
+.part-price small { font-size: 0.7rem; color: var(--steel); font-weight: 400; }
+
+.pay-btn {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 9px 14px;
+  background: var(--amber);
+  color: var(--asphalt);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.pay-btn:hover { background: var(--amber-dim); }
+.pay-btn:focus-visible { outline: 3px solid var(--rust); outline-offset: 2px; }
+
+/* ---------- Payment Modal ---------- */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(21,23,27,0.72);
+  display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--concrete);
+  width: 100%; max-width: 420px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.modal-head {
+  background: var(--asphalt); color: var(--concrete);
+  padding: 18px 22px; display: flex; justify-content: space-between; align-items: center;
+}
+.modal-head h3 { font-size: 1rem; margin: 0; }
+.modal-close { background: none; border: none; color: var(--concrete-dim); font-size: 1.4rem; cursor: pointer; line-height: 1; }
+.modal-body { padding: 24px 22px; }
+.modal-body label {
+  display: block; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--steel); margin-bottom: 6px; margin-top: 16px;
+}
+.modal-body label:first-child { margin-top: 0; }
+.modal-body input {
+  width: 100%; padding: 12px 14px; border: 1.5px solid var(--steel-light); border-radius: var(--radius);
+  font-family: var(--font-body); font-size: 0.95rem; background: #fff;
+}
+.modal-body input:focus { outline: none; border-color: var(--amber); }
+.modal-note { font-size: 0.78rem; color: var(--steel); margin-top: 14px; }
+.modal-status { margin-top: 16px; font-family: var(--font-mono); font-size: 0.82rem; padding: 10px 12px; border-radius: var(--radius); display: none; }
+.modal-status.show { display: block; }
+.modal-status.pending { background: rgba(240,165,0,0.15); color: var(--amber-dim); }
+.modal-status.success { background: rgba(62,123,62,0.15); color: var(--ok-green); }
+.modal-status.error { background: rgba(193,68,14,0.15); color: var(--rust); }
+
+/* ---------- Contact ---------- */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.contact-info h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.contact-block { margin-bottom: 28px; }
+.contact-block .eyebrow { margin-bottom: 8px; }
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+.contact-form label { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--steel); }
+.contact-form input, .contact-form textarea {
+  width: 100%; padding: 13px 14px; margin-top: 6px; border: 1.5px solid var(--steel-light);
+  border-radius: var(--radius); font-family: var(--font-body); font-size: 0.95rem; background: #fff;
+}
+.contact-form input:focus, .contact-form textarea:focus { outline: none; border-color: var(--amber); }
+
+@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--asphalt);
+  color: var(--concrete-dim);
+  padding: 48px 0 28px;
+  font-size: 0.9rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+.footer-grid h4 { color: var(--concrete); font-size: 0.9rem; margin-bottom: 14px; }
+.footer-grid ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.footer-grid a:hover { color: var(--amber); }
+.footer-bottom {
+  border-top: 1px solid var(--steel);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Page hero (interior pages) ---------- */
+.page-hero {
+  background: var(--asphalt);
+  color: var(--concrete);
+  padding: 56px 0 44px;
+  border-bottom: 3px solid var(--amber);
+}
+.page-hero h1 { font-size: clamp(2rem, 4vw, 2.8rem); }
+.page-hero p { color: var(--concrete-dim); margin-top: 10px; max-width: 60ch; }
+
+/* ---------- Utility ---------- */
+.mt-0 { margin-top: 0; }
+.text-center { text-align: center; }
